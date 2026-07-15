@@ -1,3 +1,5 @@
+import tkinter as tk
+
 import customtkinter
 
 from gif_player import GifPlayer
@@ -66,6 +68,99 @@ sidebar_body = customtkinter.CTkLabel(
     wraplength=210,
 )
 sidebar_body.pack(anchor="nw", padx=16, pady=(0, 16))
+
+light_label = customtkinter.CTkLabel(
+    sidebar_panel,
+    text="Light:",
+    font=customtkinter.CTkFont(size=14, weight="bold"),
+)
+light_label.pack(anchor="nw", padx=16, pady=(0, 6))
+
+sidebar_bg = sidebar_panel.cget("fg_color")
+if isinstance(sidebar_bg, (tuple, list)):
+    sidebar_bg = sidebar_bg[0] if customtkinter.get_appearance_mode() == "Light" else sidebar_bg[1]
+
+light_indicator = tk.Canvas(sidebar_panel, width=34, height=34, highlightthickness=0, bd=0, bg=sidebar_bg)
+light_indicator.pack(anchor="nw", padx=16, pady=(0, 10))
+
+light_state = {"is_on": True}
+
+
+def update_light_indicator():
+    light_indicator.delete("all")
+    if light_state["is_on"]:
+        light_indicator.create_oval(4, 4, 30, 30, fill="green", outline="green")
+        light_status_label.configure(text="On")
+    else:
+        light_indicator.create_oval(4, 4, 30, 30, fill="red", outline="red")
+        light_status_label.configure(text="Off")
+
+
+def toggle_light():
+    light_state["is_on"] = not light_state["is_on"]
+    update_light_indicator()
+
+light_status_label = customtkinter.CTkLabel(
+    sidebar_panel,
+    text="On",
+    font=customtkinter.CTkFont(size=12),
+)
+light_status_label.pack(anchor="nw", padx=16, pady=(0, 10))
+
+update_light_indicator()
+
+light_toggle_button = customtkinter.CTkButton(
+    sidebar_panel,
+    text="Toggle Light",
+    width=120,
+    command=toggle_light,
+)
+light_toggle_button.pack(anchor="nw", padx=16, pady=(0, 16))
+
+mailbox_label = customtkinter.CTkLabel(
+    sidebar_panel,
+    text="Mailbox Light:",
+    font=customtkinter.CTkFont(size=14, weight="bold"),
+)
+mailbox_label.pack(anchor="nw", padx=16, pady=(0, 6))
+
+mailbox_indicator = tk.Canvas(sidebar_panel, width=34, height=34, highlightthickness=0, bd=0, bg=sidebar_bg)
+mailbox_indicator.pack(anchor="nw", padx=16, pady=(0, 10))
+
+mailbox_state = {"is_on": True}
+
+
+def update_mailbox_indicator():
+    mailbox_indicator.delete("all")
+    if mailbox_state["is_on"]:
+        mailbox_indicator.create_oval(4, 4, 30, 30, fill="green", outline="green")
+        mailbox_status_label.configure(text="On")
+    else:
+        mailbox_indicator.create_oval(4, 4, 30, 30, fill="red", outline="red")
+        mailbox_status_label.configure(text="Off")
+
+
+def toggle_mailbox_light():
+    mailbox_state["is_on"] = not mailbox_state["is_on"]
+    update_mailbox_indicator()
+
+
+mailbox_status_label = customtkinter.CTkLabel(
+    sidebar_panel,
+    text="On",
+    font=customtkinter.CTkFont(size=12),
+)
+mailbox_status_label.pack(anchor="nw", padx=16, pady=(0, 10))
+
+update_mailbox_indicator()
+
+mailbox_toggle_button = customtkinter.CTkButton(
+    sidebar_panel,
+    text="Toggle Mailbox",
+    width=120,
+    command=toggle_mailbox_light,
+)
+mailbox_toggle_button.pack(anchor="nw", padx=16, pady=(0, 16))
 
 gif_player = GifPlayer(right_container, initial_gif_name="Peter.gif")
 
